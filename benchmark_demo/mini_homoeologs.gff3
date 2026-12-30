@@ -1,0 +1,9 @@
+##gff-version 3
+chrK	RefSeq	gene	1001	1600	.	+	.	ID=gene_K;Name=gene_K
+chrK	RefSeq	mRNA	1001	1600	.	+	.	ID=tx_K_UNE12;Parent=gene_K
+chrK	RefSeq	exon	1001	1600	.	+	.	ID=exon_K1;Parent=tx_K_UNE12
+chrK	RefSeq	CDS	1101	1300	.	+	0	ID=cds_K1;Parent=tx_K_UNE12
+chrN	RefSeq	gene	2001	2400	.	+	.	ID=gene_N;Name=gene_N
+chrN	RefSeq	mRNA	2001	2400	.	+	.	ID=tx_N_UNE12;Parent=gene_N
+chrN	RefSeq	exon	2001	2400	.	+	.	ID=exon_N1;Parent=tx_N_UNE12
+chrN	RefSeq	CDS	2101	2300	.	+	0	ID=cds_N1;Parent=tx_N_UNE12

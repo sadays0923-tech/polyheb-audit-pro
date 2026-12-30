@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyheb-audit"
+version = "3.0.0"
+description = "Post-mapping UTR-asymmetry auditing, S1/S2 boundary diagnosis, and decoy-buffered rescue for polyploid RNA-seq"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["polyploid", "RNA-seq", "homoeolog expression bias", "UTR annotation", "bioinformatics"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+# Zero-compile pure-Python core so pip install succeeds in 3s on Linux, macOS (ARM64/x86), and Windows
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+]
+
+[project.optional-dependencies]
+bam = ["pysam>=0.21"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+polyheb-audit = "polyheb_audit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sadays0923-tech/polyheb-audit"
+Issues = "https://github.com/sadays0923-tech/polyheb-audit/issues"
+
+[tool.setuptools.packages.find]
+include = ["polyheb_audit*"]

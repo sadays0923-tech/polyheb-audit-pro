@@ -1,0 +1,49 @@
+# Snakemake integration template for polyheb-audit v2.1.0
+configfile: "config.yaml"
+
+rule all:
+    input:
+        "results/coverage_qc_box1.tsv",
+        "results/rescued_symmetric.gtf",
+        "results/rescued_decoy_gentrome.fa",
+        "results/decoys.txt",
+        "results/polyheb_report.html"
+
+rule polyheb_coverage_qc:
+    input:  rseqc = config["rseqc_cov"]
+    output: "results/coverage_qc_box1.tsv"
+    shell:  "polyheb-audit check-coverage --rseqc {input.rseqc} --out {output}"
+
+rule polyheb_pairwise_audit:
+    input:  pairs = config["pairs_utr_tsv"]
+    output:
+        tsv  = "results/polyheb_audit.tsv",
+        html = "results/polyheb_report.html"
+    params:
+        cutoff = config.get("utr_cutoff", 0.50),
+        min_dm = config.get("min_delta_mrna", 0.0)
+    shell:
+        "polyheb-audit audit --input {input.pairs} --utr-cutoff {params.cutoff} "
+        "--min-delta-mrna {params.min_dm} --out {output.tsv} --html-report {output.html}"
+
+rule polyheb_rescue_gtf:
+    input:
+        gff   = config["gff"],
+        pairs = config["pairs_2col"]
+    output:
+        gtf   = "results/rescued_symmetric.gtf",
+        stats = "results/rescue_gtf_audit.tsv"
+    shell:
+        "polyheb-audit rescue-gtf --gff {input.gff} --pairs {input.pairs} "
+        "--out {output.gtf} --stats-out {output.stats}"
+
+rule polyheb_rescue_ref_decoy:
+    input:
+        fa    = config["mrna_fasta"],
+        pairs = config["pairs_utr_tsv"]
+    output:
+        fa     = "results/rescued_decoy_gentrome.fa",
+        decoys = "results/decoys.txt"
+    shell:
+        "polyheb-audit rescue-ref --fasta {input.fa} --pairs {input.pairs} "
+        "--decoy-sink INLINE --decoy-names {output.decoys} --out {output.fa}"

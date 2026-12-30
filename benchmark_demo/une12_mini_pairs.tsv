@@ -1,0 +1,7 @@
+gene_A	gene_B	utr_A	utr_B	mrna_A	mrna_B	n_isoforms_A	n_isoforms_B
+UNE12_K_Copy	UNE12_N_Copy	14119	382	15523	1786	1	1
+ATL74_K_Copy	ATL74_N_Copy	3280	210	4310	1240	2	1
+PHP5_K_Copy	PHP5_N_Copy	2450	390	3580	1520	1	1
+Tier1_Sym_01	Tier1_Sym_01B	420	410	1620	1610	1	1
+Tier1_Sym_02	Tier1_Sym_02B	510	490	1810	1790	1	1
+ZeroUTR_Trap_A	ZeroUTR_Trap_B	1650	0	2850	1200	1	1

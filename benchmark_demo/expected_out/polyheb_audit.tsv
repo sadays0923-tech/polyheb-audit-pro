@@ -1,0 +1,7 @@
+gene_A	gene_B	utr_A	utr_B	delta_UTR_log2	delta_mRNA_log2	zero_end	dtu_caution	status
+UNE12_K_Copy	UNE12_N_Copy	14119	382	4.8826	3.1189	No	OK	Tier2_Flagged
+ATL74_K_Copy	ATL74_N_Copy	3280	210	3.4467	1.7965	No	OK	Tier2_Flagged
+PHP5_K_Copy	PHP5_N_Copy	2450	390	2.3796	1.2353	No	OK	Tier2_Flagged
+Tier1_Sym_01	Tier1_Sym_01B	420	410	0.0280	0.0089	No	OK	Tier1_Safe
+Tier1_Sym_02	Tier1_Sym_02B	510	490	0.0481	0.0160	No	OK	Tier1_Safe
+ZeroUTR_Trap_A	ZeroUTR_Trap_B	1650	0	4.1293	1.2472	Yes	OK	Tier2_0bpUTR_Trap1A_Warn

@@ -1,0 +1,20 @@
+=== PYTHON & VERSION ===
+Python 3.12.3
+=== PYTEST ===
+...................................................................      [100%]
+67 passed in 0.57s
+=== BENCHMARK DEMO (full_length) ===
+[polyheb run] {'version': '3.0.0', 'n_pairs_matched': 6, 'n_excluded_non_1to1': 0, 'n_tier2_pairs': 4, 'tier2_pct': 66.66666666666667, 'n_zero_utr_end_tier2': 1, 'library_type': 'full_length', 'trim_allowed': True, 'steps_executed': ['audit']}
+=== DIFF vs expected_out ===
+AUDIT_TSV_EXACT_MATCH
+=== GUARDRAIL TEST (3prime_tag) ===
+Traceback (most recent call last):
+  File "/tmp/polyheb_clean_test/PolyHEB_v8.3_MBE_Complete_Submission_Package/04_Software_v3.0.0_and_Atlas_v1.0/polyheb_audit_v3.0.0/.venv_test/bin/polyheb-audit", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/polyheb_clean_test/PolyHEB_v8.3_MBE_Complete_Submission_Package/04_Software_v3.0.0_and_Atlas_v1.0/polyheb_audit_v3.0.0/polyheb_audit/cli.py", line 238, in main
+    enforce_library_type_guardrail(args.library_type, action="rescue-gtf" if args.gff else "rescue-ref")
+  File "/tmp/polyheb_clean_test/PolyHEB_v8.3_MBE_Complete_Submission_Package/04_Software_v3.0.0_and_Atlas_v1.0/polyheb_audit_v3.0.0/polyheb_audit/cli.py", line 30, in enforce_library_type_guardrail
+    raise ValueError(
+ValueError: CONTRAINDICATED (3prime_tag): Distal UTR trimming (rescue-ref) is prohibited on 3'-tag chemistries (10x 3'-scRNA-seq / 3'-QuantSeq) because UMIs accumulate at 3' ends. Audit 0-bp UTR copies instead.
+EXPECTED_BLOCK_OK
